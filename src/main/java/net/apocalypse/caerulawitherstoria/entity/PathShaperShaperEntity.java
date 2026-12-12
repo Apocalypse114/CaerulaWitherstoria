@@ -4,6 +4,8 @@ package net.apocalypse.caerulawitherstoria.entity;
 import net.apocalypse.caerulawitherstoria.entity.base.SyncableGeo;
 import net.apocalypse.caerulawitherstoria.init.CWModEntities;
 import net.apocalypse.caerulawitherstoria.util.Tools;
+import net.mcreator.caerulaarbor.Seaborn;
+import net.mcreator.caerulaarbor.init.CaerulaArborModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -64,7 +66,7 @@ import net.minecraft.nbt.CompoundTag;
 import javax.annotation.Nullable;
 import net.minecraft.sounds.SoundEvents;
 
-public class PathShaperShaperEntity extends Monster implements SyncableGeo {
+public class PathShaperShaperEntity extends Monster implements SyncableGeo, Seaborn {
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(PathShaperShaperEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_SKILL_P = SynchedEntityData.defineId(PathShaperShaperEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -83,6 +85,14 @@ public class PathShaperShaperEntity extends Monster implements SyncableGeo {
 		setNoAi(false);
 		setMaxUpStep(2f);
 		setPersistenceRequired();
+	}
+
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.MISC;
+	}
+
+	public Seaborn.Tier getTier() {
+		return Seaborn.Tier.BOSS;
 	}
 
 	@Override
@@ -159,15 +169,14 @@ public class PathShaperShaperEntity extends Monster implements SyncableGeo {
 		Level world = this.level();
 		double x = this.getX(), y = this.getY(), z = this.getZ();
 		int sklp = this.entityData.get(PathShaperShaperEntity.DATA_SKILL_P);
-		if (sklp <= num) {
+		if (sklp <= num && world instanceof ServerLevel serverLevel) {
 			if (Math.random() < 0.25) {
-				Tools.summonFromRegName(world, x, y, z, "caerula_arbor:lingering_pathshaper");
+				CaerulaArborModEntities.LINGERING_PATHSHAPER.get().spawn(serverLevel, this.blockPosition(), MobSpawnType.MOB_SUMMONED);
 			} else {
-				Tools.summonFromRegName(world, x, y, z, "caerula_arbor:route_shaper");
+				CaerulaArborModEntities.ROUTE_SHAPER.get().spawn(serverLevel, this.blockPosition(), MobSpawnType.MOB_SUMMONED);
 			}
 			Tools.playSound(world, x, y, z, SoundEvents.AMBIENT_UNDERWATER_EXIT, SoundSource.HOSTILE, 1, 1);
-			if (world instanceof ServerLevel _level)
-				_level.sendParticles(ParticleTypes.CLOUD, x, (y + 1.5), z, 36, 1.5, 1.5, 1.5, 1);
+			serverLevel.sendParticles(ParticleTypes.CLOUD, x, (y + 1.5), z, 36, 1.5, 1.5, 1.5, 1);
 			this.entityData.set(PathShaperShaperEntity.DATA_SKILL_P, 12);
 		} else {
 			this.entityData.set(PathShaperShaperEntity.DATA_SKILL_P, sklp - num);

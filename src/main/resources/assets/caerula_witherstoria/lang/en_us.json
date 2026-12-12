@@ -1,4 +1,6 @@
 {
+  "curios.identifier.ca_witherstoria_slot": "Caerula Slot",
+
   "item.caerula_witherstoria.super_redstonium_set_boots": "Super Redstonium Boots",
   "item.caerula_witherstoria.super_redstonium_template.description_0": "Use to generate all smithing templates.",
   "entity.caerula_witherstoria.path_shaper_shaper": "Path Shaper Shaper",

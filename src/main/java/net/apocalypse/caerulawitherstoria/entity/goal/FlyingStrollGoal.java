@@ -1,14 +1,9 @@
 package net.apocalypse.caerulawitherstoria.entity.goal;
 
-import net.apocalypse.caerulawitherstoria.entity.ChitinGhastEntity;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.phys.Vec3;
-
-import java.nio.file.Path;
 
 public class FlyingStrollGoal extends RandomStrollGoal {
     public FlyingStrollGoal(PathfinderMob pMob, double pSpeedModifier) {

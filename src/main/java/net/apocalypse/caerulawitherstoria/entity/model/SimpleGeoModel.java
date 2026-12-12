@@ -7,27 +7,27 @@ import software.bernie.geckolib.model.GeoModel;
 
 public class SimpleGeoModel<T extends GeoAnimatable> extends GeoModel<T> {
     public SimpleGeoModel(String anim, String model, String texture){
-        this.ANIM = anim;
-        this.MODEL = model;
-        this.TEXTURE = texture;
+        this.ANIM = new ResourceLocation(CaerulaWitherstoriaMod.MODID, "animations/" + anim + ".animation.json");
+        this.MODEL = new ResourceLocation(CaerulaWitherstoriaMod.MODID, "geo/" + model + ".geo.json");
+        this.TEXTURE = new ResourceLocation(CaerulaWitherstoriaMod.MODID, "textures/entity/" + texture + ".png");
     }
 
-    public final String ANIM;
-    public final String MODEL;
-    public final String TEXTURE;
+    public final ResourceLocation ANIM;
+    public final ResourceLocation MODEL;
+    public final ResourceLocation TEXTURE;
 
     @Override
     public ResourceLocation getAnimationResource(T entity) {
-        return new ResourceLocation(CaerulaWitherstoriaMod.MODID, "animations/" + ANIM + ".animation.json");
+        return ANIM;
     }
 
     @Override
     public ResourceLocation getModelResource(T entity) {
-        return new ResourceLocation(CaerulaWitherstoriaMod.MODID, "geo/" + MODEL + ".geo.json");
+        return MODEL;
     }
 
     @Override
     public ResourceLocation getTextureResource(T entity) {
-        return new ResourceLocation(CaerulaWitherstoriaMod.MODID, "textures/entity/" + TEXTURE + ".png");
+        return TEXTURE;
     }
 }

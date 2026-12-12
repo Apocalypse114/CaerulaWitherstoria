@@ -28,8 +28,15 @@ description="Boss expansion for Caerula Arbor"
     side="BOTH"
 
 [[dependencies.caerula_witherstoria]]
-modId="caerula_arbor"
-mandatory=false
-versionRange="[0,)"
-ordering="NONE"
-side="BOTH"
+    modId="caerula_arbor"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.caerula_witherstoria]]
+    modId="curios"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"

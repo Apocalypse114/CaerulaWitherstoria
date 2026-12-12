@@ -1,5 +1,6 @@
 package net.apocalypse.caerulawitherstoria.util;
 
+import com.google.common.collect.Multimap;
 import net.mcreator.caerulaarbor.procedures.GetCosineProcedure;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -23,7 +24,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.CarrotBlock;
@@ -86,8 +90,5 @@ public class Tools {
                 object.getLookAngle(),
                 object.position().vectorTo(another.position())
         ) <= Math.toRadians(deg);
-    }
-    public void test(CompoundTag tag, Level level, @Nullable Monster e){
-
     }
 }

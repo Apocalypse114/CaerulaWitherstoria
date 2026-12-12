@@ -55,6 +55,7 @@ public class SuperRedstoniumSwordItem extends SwordItem {
 
 	public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity){
 		if (entity instanceof LivingEntity living) {
+			living.invulnerableTime = 0;
 			setHealthRaw(living, getHealthRaw(living) - 325);
 			if (living.isDeadOrDying()){
 				living.die(player.level().damageSources().playerAttack(player));

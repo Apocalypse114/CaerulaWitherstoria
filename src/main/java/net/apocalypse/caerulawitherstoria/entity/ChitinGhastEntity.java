@@ -5,6 +5,7 @@ import net.apocalypse.caerulawitherstoria.entity.base.SyncableGeo;
 import net.apocalypse.caerulawitherstoria.entity.goal.FlyingStrollGoal;
 import net.apocalypse.caerulawitherstoria.init.CWModEntities;
 import net.apocalypse.caerulawitherstoria.util.Tools;
+import net.mcreator.caerulaarbor.Seaborn;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -52,7 +53,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
-public class ChitinGhastEntity extends Monster implements SyncableGeo, RangedAttackMob {
+public class ChitinGhastEntity extends Monster implements SyncableGeo, RangedAttackMob, Seaborn {
     public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ChitinGhastEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<Boolean> IS_PHASE_TWO = SynchedEntityData.defineId(ChitinGhastEntity.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<Integer> CHARGE_TICK = SynchedEntityData.defineId(ChitinGhastEntity.class, EntityDataSerializers.INT);
@@ -72,6 +73,14 @@ public class ChitinGhastEntity extends Monster implements SyncableGeo, RangedAtt
         setNoAi(false);
         setMaxUpStep(2f);
         setPersistenceRequired();
+    }
+
+    public Type getSeabornType() {
+        return Type.MISC;
+    }
+
+    public Tier getTier() {
+        return Tier.BOSS;
     }
 
     @Override
