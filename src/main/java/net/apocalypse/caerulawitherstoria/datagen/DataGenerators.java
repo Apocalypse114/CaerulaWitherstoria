@@ -21,8 +21,10 @@ public class DataGenerators {
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         //generator.addProvider(event.includeServer(), new CWEntityTagProvider(packOutput, lookupProvider, existingFileHelper));
-        BlockTagsProvider provider = new CWBlocktagProvider(packOutput, lookupProvider, existingFileHelper);
-        generator.addProvider(event.includeServer(),
-                new CWItemtagProvider(packOutput, lookupProvider, provider.contentsGetter(), existingFileHelper));
+//        BlockTagsProvider provider = new CWBlocktagProvider(packOutput, lookupProvider, existingFileHelper);
+//        generator.addProvider(true, provider);
+//        generator.addProvider(true,
+//                new CWItemtagProvider(packOutput, lookupProvider, provider.contentsGetter(), existingFileHelper));
+        generator.addProvider(event.includeServer(), new CERecipeGen(packOutput));
     }
 }

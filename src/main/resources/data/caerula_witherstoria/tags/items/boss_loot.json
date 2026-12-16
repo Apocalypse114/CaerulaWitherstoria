@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#caerula_arbor:animus",
+    "#caerula_arbor:moist_item",
+    "caerula_arbor:path_inaugurator",
+    "caerula_arbor:tide_wand",
+    "caerula_arbor:tidelinked_wand",
+    "caerula_arbor:repeller_shell",
+    "caerula_arbor:archive_of_martus",
+    "caerula_arbor:archive_of_raider",
+    "caerula_arbor:archive_of_tidelink",
+    "caerula_arbor:archive_sal_viento",
+    "caerula_arbor:highmore_scythe",
+    "caerula_arbor:martus_book",
+    "caerula_arbor:mizuki_determination",
+    "caerula_arbor:mizuki_doll",
+    "caerula_arbor:highmore_doll",
+    "caerula_arbor:tear_isharmla",
+    "caerula_arbor:brute_axe",
+    "caerula_arbor:nethersea_sniffer_egg"
+  ]
+}

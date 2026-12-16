@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "item": "caerula_witherstoria:alpha_badge_blank",
+    "count": 2
+  },
+  "pattern": [
+    "dcd",
+    "clc",
+    "dcd"
+  ],
+  "key": {
+    "d": {
+      "item": "minecraft:diamond"
+    },
+    "c": {
+      "item": "caerula_arbor:complex_chitin"
+    },
+    "l": {
+      "tag": "caerula_witherstoria:boss_loot"
+    }
+  }
+}

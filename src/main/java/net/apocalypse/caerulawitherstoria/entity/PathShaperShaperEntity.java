@@ -1,6 +1,8 @@
 
 package net.apocalypse.caerulawitherstoria.entity;
 
+import net.apocalypse.caerulawitherstoria.client.bossbar.SimpleBossRenderer;
+import net.apocalypse.caerulawitherstoria.entity.base.CustomizableBossEvent;
 import net.apocalypse.caerulawitherstoria.entity.base.SyncableGeo;
 import net.apocalypse.caerulawitherstoria.init.CWModEntities;
 import net.apocalypse.caerulawitherstoria.util.Tools;
@@ -73,11 +75,9 @@ public class PathShaperShaperEntity extends Monster implements SyncableGeo, Seab
 	private boolean swinging;
 	private long lastSwing;
 	private String animationprocedure = "empty";
-	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.PROGRESS);
-
-	public PathShaperShaperEntity(PlayMessages.SpawnEntity packet, Level world) {
-		this(CWModEntities.PATH_SHAPER_SHAPER.get(), world);
-	}
+	private final CustomizableBossEvent<SimpleBossRenderer> bossInfo = new CustomizableBossEvent<>(
+			this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE,
+			ServerBossEvent.BossBarOverlay.PROGRESS, SimpleBossRenderer.simply(SimpleBossRenderer.PATHSHAPER));
 
 	public PathShaperShaperEntity(EntityType<PathShaperShaperEntity> type, Level world) {
 		super(type, world);

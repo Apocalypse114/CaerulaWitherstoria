@@ -18,6 +18,5 @@ public class CWBlocktagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-
     }
 }

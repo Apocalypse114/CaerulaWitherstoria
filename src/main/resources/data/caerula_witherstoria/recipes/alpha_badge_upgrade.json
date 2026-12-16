@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "item": "caerula_witherstoria:alpha_badge_upgrade",
+    "count": 1
+  },
+  "pattern": [
+    " nt",
+    "nbn",
+    "tn "
+  ],
+  "key": {
+    "n": {
+      "item": "caerula_arbor:trailrite_nugget"
+    },
+    "b": {
+      "item": "caerula_witherstoria:alpha_badge_blank"
+    },
+    "t": {
+      "item": "minecraft:netherite_ingot"
+    }
+  }
+}

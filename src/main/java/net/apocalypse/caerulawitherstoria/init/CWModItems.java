@@ -5,6 +5,7 @@
 package net.apocalypse.caerulawitherstoria.init;
 
 import net.apocalypse.caerulawitherstoria.CaerulaWitherstoriaMod;
+import net.apocalypse.caerulawitherstoria.item.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Rarity;
@@ -17,10 +18,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 
-import net.apocalypse.caerulawitherstoria.item.SuperRedstoniumTemplateItem;
-import net.apocalypse.caerulawitherstoria.item.SuperRedstoniumSwordItem;
-import net.apocalypse.caerulawitherstoria.item.SuperRedstoniumSetItem;
-
 import java.util.function.Supplier;
 
 public class CWModItems {
@@ -32,6 +29,14 @@ public class CWModItems {
 	public static final RegistryObject<Item> SUPER_REDSTONIUM_SET_LEGGINGS = REGISTRY.register("super_redstonium_set_leggings", SuperRedstoniumSetItem.Leggings::new);
 	public static final RegistryObject<Item> SUPER_REDSTONIUM_SET_BOOTS = REGISTRY.register("super_redstonium_set_boots", SuperRedstoniumSetItem.Boots::new);
 	public static final RegistryObject<Item> SUPER_REDSTONIUM_TEMPLATE = REGISTRY.register("super_redstonium_template", SuperRedstoniumTemplateItem::new);
+
+	public static final RegistryObject<Item> ALPHA_BADGE_BLANK = REGISTRY.register("alpha_badge_blank", AlphaBadgeBlankItem::new);
+	public static final RegistryObject<Item> ALPHA_BADGE_UPGRADE = REGISTRY.register("alpha_badge_upgrade", AlphaBadgeUpgradeItem::new);
+
+	public static final RegistryObject<Item> IRENE_ALPHA_BADGE_1 = REGISTRY.register("irene_alpha_badge", () -> new IreneBadgeItem(1));
+	public static final RegistryObject<Item> IRENE_ALPHA_BADGE_2 = REGISTRY.register("irene_alpha_badge_2", () -> new IreneBadgeItem(2));
+	public static final RegistryObject<Item> TYPHOEUS_ALPHA_BADGE_1 = REGISTRY.register("typhoeus_alpha_badge", () -> new TyphoeusBadgeItem(1));
+	public static final RegistryObject<Item> TYPHOEUS_ALPHA_BADGE_2 = REGISTRY.register("typhoeus_alpha_badge_2", () -> new TyphoeusBadgeItem(2));
 
 	public static final RegistryObject<Item> PATH_SHAPER_SHAPER_SPAWN_EGG = spawnEgg("path_shaper_shaper_spawn_egg", CWModEntities.PATH_SHAPER_SHAPER::get, -1, -1);
 	public static final RegistryObject<Item> CHITIN_GHAST_SPAWN_EGG = spawnEgg("chitin_ghast_spawn_egg", CWModEntities.CHITIN_GHAST::get, -1, -1);

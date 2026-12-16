@@ -27,6 +27,10 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -40,6 +44,8 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 public class Tools {
 	public static void summonFromRegName(LevelAccessor world, double x, double y, double z, String name) {
@@ -67,6 +73,10 @@ public class Tools {
             world.playLocalSound(x, y, z, sound, source, v, p, false);
         }
     }
+    public static void playSound(Entity entity, SoundEvent sound, SoundSource source, float v, float p, float deltaP){
+        p -= deltaP * 0.5f;
+        playSound(entity.level(), entity.getX(), entity.getY(), entity.getZ(), sound, source, v, p + entity.level().getRandom().nextFloat() * deltaP);
+    }
     public static ChatFormatting randomFormat(RandomSource source){
         List<ChatFormatting> chatFormattingList = List.of(ChatFormatting.values());
         int index = Mth.nextInt(source, 0, chatFormattingList.size() -1);
@@ -79,16 +89,36 @@ public class Tools {
         return t != null && t.isAlive() ? t : null;
     }
 
-    public double getCosine(Vec3 a, Vec3 b){
+    public static double getCosine(Vec3 a, Vec3 b){
         double product = a.dot(b);
         double norm = a.length();
         double norm1 = b.length();
         return norm * norm1 == 0 ? 1 : product / (norm * norm1);
     }
-    public boolean withinFan(Entity object, Entity another, float deg){
+    public static boolean withinFan(Entity object, Entity another, float deg){
         return getCosine(
                 object.getLookAngle(),
                 object.position().vectorTo(another.position())
         ) <= Math.toRadians(deg);
+    }
+
+    public static void forAllPlayerInventory(Player player, Consumer<ItemStack> action){
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i <= inventory.getContainerSize(); i++){
+            ItemStack stack = inventory.getItem(i);
+            action.accept(stack);
+        }
+    }
+
+    public static ItemStack findInPlayerInventory(Player player, Item item){
+        return findInPlayerInventory(player, stack -> stack.is(item));
+    }
+    public static ItemStack findInPlayerInventory(Player player, Predicate<ItemStack> predicate){
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i <= inventory.getContainerSize(); i++){
+            ItemStack stack = inventory.getItem(i);
+            if (predicate.test(stack)) return stack;
+        }
+        return ItemStack.EMPTY;
     }
 }

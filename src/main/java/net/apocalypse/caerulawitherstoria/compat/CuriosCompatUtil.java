@@ -1,6 +1,8 @@
 package net.apocalypse.caerulawitherstoria.compat;
 
-import net.minecraft.world.entity.Entity;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +18,7 @@ import java.util.Optional;
 
 public class CuriosCompatUtil {
     public static final String CW_SLOT = "ca_witherstoria_slot";
+    public static final MutableComponent TAB = Component.literal("    ");
 
     public static @NotNull Optional<ICuriosItemHandler> getCuriosHandlerOptional(LivingEntity entity){
         LazyOptional<ICuriosItemHandler> handler = CuriosApi.getCuriosInventory(entity);
@@ -35,5 +38,16 @@ public class CuriosCompatUtil {
             if (stack.getItem() == item) return true;
         }
         return false;
+    }
+
+    public static Component equipComponent(){
+        return Component.translatable("curios.caerula_witherstoria.equip").withStyle(ChatFormatting.GOLD);
+    }
+    public static Component curiosDesc(String key){
+        return TAB.copy().append(Component.translatable(key).withStyle(ChatFormatting.YELLOW));
+    }
+    public static void putCuriosDesc(List<Component> list, String key){
+        list.add(CuriosCompatUtil.equipComponent());
+        list.add(CuriosCompatUtil.curiosDesc(key));
     }
 }

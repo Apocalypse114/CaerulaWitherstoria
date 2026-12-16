@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "unlock_recipe": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_witherstoria:irene_alpha_badge"
+    ]
+  }
+}

@@ -6,9 +6,16 @@
   "mixins": [
     "EntityAccessor",
     "LivingAccessor",
-    "LivingMixin"
+    "LivingMixin",
+    "inquisition.IreneMixin",
+    "inquisition.TyphoeusMixin",
+    "item.MoistDragonHeartMixin",
+    "item.MoistEchoShardMixin",
+    "item.MoistStarMixin"
   ],
   "client": [
+    "client.EntityRendererMixin",
+    "client.ItemRendererMixin"
   ],
   "minVersion": "0.8"
 }

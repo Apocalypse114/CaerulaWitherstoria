@@ -1,6 +1,6 @@
 package net.apocalypse.caerulawitherstoria;
 
-import net.apocalypse.caerulawitherstoria.init.CWModEntities;
+import net.apocalypse.caerulawitherstoria.init.*;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.apache.logging.log4j.Logger;
@@ -19,10 +19,6 @@ import net.minecraftforge.common.MinecraftForge;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.FriendlyByteBuf;
-
-import net.apocalypse.caerulawitherstoria.init.CWModTabs;
-import net.apocalypse.caerulawitherstoria.init.CWModItems;
-import net.apocalypse.caerulawitherstoria.init.CWModBlocks;
 
 import java.util.function.Supplier;
 import java.util.function.Function;
@@ -45,6 +41,7 @@ public class CaerulaWitherstoriaMod {
 		CWModItems.REGISTRY.register(bus);
 		CWModEntities.REGISTRY.register(bus);
 		CWModTabs.REGISTRY.register(bus);
+		CWModEffects.REGISTER.register(bus);
 	}
 
 	private static final String PROTOCOL_VERSION = "1";
@@ -85,5 +82,18 @@ public class CaerulaWitherstoriaMod {
 			}
 			return false;
 		}
+	}
+
+	public static ResourceLocation modLoc(String path){
+		return new ResourceLocation(MODID, path);
+	}
+	public static ResourceLocation modTexture(String path){
+		return modLoc("textures/"+path+".png");
+	}
+	public static ResourceLocation modEntityTexture(String path){
+		return modTexture("entity/"+path);
+	}
+	public static ResourceLocation modGuiTexture(String path){
+		return modTexture("gui/"+path);
 	}
 }

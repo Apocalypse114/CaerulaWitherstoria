@@ -1,8 +1,12 @@
 
 package net.apocalypse.caerulawitherstoria.item;
 
+import net.apocalypse.caerulawitherstoria.CaerulaWitherstoriaMod;
+import net.apocalypse.caerulawitherstoria.init.CWModItems;
 import net.apocalypse.caerulawitherstoria.util.Tools;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.level.Level;
@@ -126,5 +130,13 @@ public abstract class SuperRedstoniumSetItem extends ArmorItem {
         MutableComponent component = (MutableComponent) super.getName(stack);
         return component.withStyle(Tools.randomFormat(RandomSource.create()));
     }
+
+	public static boolean isFullSuit(LivingEntity living){
+		
+		return living.getItemBySlot(EquipmentSlot.HEAD).is(CWModItems.SUPER_REDSTONIUM_SET_HELMET.get())
+				&& living.getItemBySlot(EquipmentSlot.CHEST).is(CWModItems.SUPER_REDSTONIUM_SET_CHESTPLATE.get())
+				&& living.getItemBySlot(EquipmentSlot.LEGS).is(CWModItems.SUPER_REDSTONIUM_SET_LEGGINGS.get())
+				&& living.getItemBySlot(EquipmentSlot.FEET).is(CWModItems.SUPER_REDSTONIUM_SET_BOOTS.get());
+	}
 
 }

@@ -27,5 +27,11 @@ public class CWModTabs {
 				tabData.accept(CWModItems.SUPER_REDSTONIUM_SET_LEGGINGS.get());
 				tabData.accept(CWModItems.SUPER_REDSTONIUM_SET_BOOTS.get());
 				tabData.accept(CWModItems.SUPER_REDSTONIUM_TEMPLATE.get());
+				tabData.accept(CWModItems.ALPHA_BADGE_BLANK.get());
+				tabData.accept(CWModItems.ALPHA_BADGE_UPGRADE.get());
+				tabData.accept(CWModItems.IRENE_ALPHA_BADGE_1.get());
+				tabData.accept(CWModItems.IRENE_ALPHA_BADGE_2.get());
+				tabData.accept(CWModItems.TYPHOEUS_ALPHA_BADGE_1.get());
+				tabData.accept(CWModItems.TYPHOEUS_ALPHA_BADGE_2.get());
 			}).build());
 }

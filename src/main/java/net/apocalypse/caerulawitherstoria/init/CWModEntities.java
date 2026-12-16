@@ -6,6 +6,7 @@ package net.apocalypse.caerulawitherstoria.init;
 
 import net.apocalypse.caerulawitherstoria.CaerulaWitherstoriaMod;
 import net.apocalypse.caerulawitherstoria.entity.ChitinGhastEntity;
+import net.apocalypse.caerulawitherstoria.entity.non_living.TyphoeusAlphaSignEntity;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.DeferredRegister;
@@ -24,17 +25,14 @@ import net.apocalypse.caerulawitherstoria.entity.PathShaperShaperEntity;
 public class CWModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, CaerulaWitherstoriaMod.MODID);
 	public static final RegistryObject<EntityType<PathShaperShaperEntity>> PATH_SHAPER_SHAPER = register("path_shaper_shaper",
-			EntityType.Builder.<PathShaperShaperEntity>of(PathShaperShaperEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true)
-					.setTrackingRange(18)
-					.setUpdateInterval(3)
-					.setCustomClientFactory(PathShaperShaperEntity::new)
-					.sized(6f, 15f));
+			EntityType.Builder.of(PathShaperShaperEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true)
+					.setTrackingRange(18).setUpdateInterval(3).sized(6f, 15f));
 	public static final RegistryObject<EntityType<ChitinGhastEntity>> CHITIN_GHAST = register("chitin_ghast",
-			EntityType.Builder.<ChitinGhastEntity>of(ChitinGhastEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true)
-					.setTrackingRange(18)
-					.setUpdateInterval(3)
-					.setCustomClientFactory(ChitinGhastEntity::new)
-					.sized(4f, 4f));
+			EntityType.Builder.of(ChitinGhastEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true)
+					.setTrackingRange(18).setUpdateInterval(3).sized(4f, 4f));
+	public static final RegistryObject<EntityType<TyphoeusAlphaSignEntity>> TYPHOEUS_ALPHA_SIGN = register("typhoeus_alpha_sign",
+			EntityType.Builder.of(TyphoeusAlphaSignEntity::new, MobCategory.MISC)
+					.setTrackingRange(18).setUpdateInterval(3).sized(1f, 0.2f));
 
 	private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {
 		return REGISTRY.register(registryname, () -> entityTypeBuilder.build(registryname));

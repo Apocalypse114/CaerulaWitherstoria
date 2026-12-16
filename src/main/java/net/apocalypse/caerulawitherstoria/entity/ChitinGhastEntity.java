@@ -62,10 +62,6 @@ public class ChitinGhastEntity extends Monster implements SyncableGeo, RangedAtt
 
     public final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.PROGRESS);
 
-    public ChitinGhastEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(CWModEntities.CHITIN_GHAST.get(), world);
-    }
-
     public ChitinGhastEntity(@NotNull EntityType<ChitinGhastEntity> type, Level world) {
         super(type, world);
         xpReward = 999;

@@ -1,10 +1,12 @@
 repositories {
     mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
     maven {
-        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-    }
-    maven {
-        url = "https://cursemaven.com"   // CurseMaven 仓库
+        url = "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
     }
     maven {
         url = "https://maven.theillusivec4.top/"
@@ -12,15 +14,24 @@ repositories {
             includeGroup "top.theillusivec4.curios"
         }
     }
+    maven { url = 'https://maven.parchmentmc.org' }
+    maven { url = 'https://maven.blamejared.com' } // JEI 的官方仓库
 }
 
-
 dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // 使用 fg.deobf 处理需要反混淆的模组依赖
     implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9')
-    //implementation fg.deobf("curse.maven:jade-324717:4681833")
-    implementation fg.deobf("curse.maven:caerula-arbor-1264722:9790638")
+    implementation fg.deobf("curse.maven:caerula-arbor-1264722:10163598")
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.4.2+1.20.1")
     compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.4.2+1.20.1:api")
+
+    // JEI 的依赖坐标可能需要调整，请根据其官方文档确认版本号
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.3.0.8")
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.3.0.8")
+    runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.3.0.8")
 }
 
 minecraft {
