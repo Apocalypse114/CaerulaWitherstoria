@@ -18,7 +18,8 @@ public class CWModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CaerulaWitherstoriaMod.MODID);
 	public static final RegistryObject<CreativeModeTab> CAERULA_WITHERSTORIA = REGISTRY.register("caerula_witherstoria",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_witherstoria.caerula_witherstoria")).icon(() -> new ItemStack(CWModBlocks.PROTOCAL_NETHERSEA.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(CWModBlocks.PROTOCAL_NETHERSEA.get().asItem());
+				tabData.accept(CWModItems.PROTOCAL_NETHERSEA.get());
+				tabData.accept(CWModItems.DUPLICATED_REDSTONIUM_BLOCK.get());
 				tabData.accept(CWModItems.PATH_SHAPER_SHAPER_SPAWN_EGG.get());
 				tabData.accept(CWModItems.CHITIN_GHAST_SPAWN_EGG.get());
 				tabData.accept(CWModItems.SUPER_REDSTONIUM_SWORD.get());
@@ -33,5 +34,13 @@ public class CWModTabs {
 				tabData.accept(CWModItems.IRENE_ALPHA_BADGE_2.get());
 				tabData.accept(CWModItems.TYPHOEUS_ALPHA_BADGE_1.get());
 				tabData.accept(CWModItems.TYPHOEUS_ALPHA_BADGE_2.get());
+				tabData.accept(CWModItems.TRIBUNAL_ALPHA_BADGE_1.get());
+				tabData.accept(CWModItems.TRIBUNAL_ALPHA_BADGE_2.get());
+				tabData.accept(CWModItems.LUMEN_ALPHA_BADGE_1.get());
+				tabData.accept(CWModItems.LUMEN_ALPHA_BADGE_2.get());
+				tabData.accept(CWModItems.ISHMAEL_ALPHA_BADGE_1.get());
+				tabData.accept(CWModItems.ISHMAEL_ALPHA_BADGE_2.get());
+				tabData.accept(CWModItems.CARMEN_ALPHA_BADGE_1.get());
+				tabData.accept(CWModItems.CARMEN_ALPHA_BADGE_2.get());
 			}).build());
 }

@@ -5,8 +5,7 @@ type_shapeless = "minecraft:crafting_shapeless"
 categories = ["misc", "building", "redstone", "equipment"]
 
 def main():
-    fast_alpha_badge(ca_name("chitin_bow"), "treaty_diamond", "typhoeus")
-    fast_upgrade_badge("typhoeus")
+    fast_nine_to_one_compression(ca_name("redstonium_block"), mod_name("duplicated_redstonium_block"))
     return 0
 
 def fast_nine_to_one_compression(nine:str, one:str):

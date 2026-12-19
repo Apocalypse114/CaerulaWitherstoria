@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "item": "caerula_arbor:redstonium_block",
+    "count": 9
+  },
+  "ingredients": [
+    {
+      "item": "caerula_witherstoria:duplicated_redstonium_block"
+    }
+  ]
+}

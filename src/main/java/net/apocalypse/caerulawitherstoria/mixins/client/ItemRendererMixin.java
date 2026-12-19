@@ -1,7 +1,6 @@
 package net.apocalypse.caerulawitherstoria.mixins.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.apocalypse.caerulawitherstoria.client.GlitchNoise;
 import net.apocalypse.caerulawitherstoria.item.base.AlphaBadgeItemBase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

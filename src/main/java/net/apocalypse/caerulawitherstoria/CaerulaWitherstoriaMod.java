@@ -42,6 +42,7 @@ public class CaerulaWitherstoriaMod {
 		CWModEntities.REGISTRY.register(bus);
 		CWModTabs.REGISTRY.register(bus);
 		CWModEffects.REGISTER.register(bus);
+		CWParticleTypes.REGISTRY.register(bus);
 	}
 
 	private static final String PROTOCOL_VERSION = "1";

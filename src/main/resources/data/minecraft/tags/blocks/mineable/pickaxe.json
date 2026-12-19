@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "caerula_witherstoria:protocal_nethersea"
+    "caerula_witherstoria:protocal_nethersea",
+    "caerula_witherstoria:duplicated_redstonium_block"
   ]
 }

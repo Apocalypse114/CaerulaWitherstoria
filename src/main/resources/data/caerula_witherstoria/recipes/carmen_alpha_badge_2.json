@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor:inquisition_template"
+  },
+  "base": {
+    "item": "caerula_witherstoria:carmen_alpha_badge"
+  },
+  "addition": {
+    "type": "forge:partial_nbt",
+    "item": "caerula_witherstoria:alpha_badge_upgrade",
+    "nbt": {
+      "glow": true
+    }
+  },
+  "result": {
+    "item": "caerula_witherstoria:carmen_alpha_badge_2"
+  }
+}

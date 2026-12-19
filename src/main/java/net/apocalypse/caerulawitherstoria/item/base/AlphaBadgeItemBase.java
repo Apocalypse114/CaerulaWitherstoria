@@ -3,7 +3,6 @@ package net.apocalypse.caerulawitherstoria.item.base;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.apocalypse.caerulawitherstoria.CaerulaWitherstoriaMod;
 import net.apocalypse.caerulawitherstoria.client.CWRenderUtil;
-import net.apocalypse.caerulawitherstoria.client.GlitchNoise;
 import net.apocalypse.caerulawitherstoria.entity.base.IAlphaInquisition;
 import net.apocalypse.caerulawitherstoria.util.Tools;
 import net.minecraft.ChatFormatting;
@@ -18,6 +17,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,9 +29,9 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public abstract class AlphaBadgeItemBase extends Item {
-    public final Supplier<EntityType<? extends TamableAnimal>> type;
+    public final Supplier<EntityType<? extends Animal>> type;
     public final int level;
-    public AlphaBadgeItemBase(Supplier<EntityType<? extends TamableAnimal>> target, int level) {
+    public AlphaBadgeItemBase(Supplier<EntityType<? extends Animal>> target, int level) {
         super(new Properties().rarity(level <= 1? Rarity.UNCOMMON: Rarity.RARE));
         this.type = target;
         this.level = level;
@@ -47,13 +47,13 @@ public abstract class AlphaBadgeItemBase extends Item {
                                                   InteractionHand pUsedHand) {
         ItemStack stack = pPlayer.getItemInHand(pUsedHand);
         if (target instanceof IAlphaInquisition alphaInquisition && canEquipOn(target)){
-            int l = alphaInquisition.caerulaWitherstoria$getAlphaBadgeLevel();
+            int l = alphaInquisition.caWitherstoria$getAlphaBadgeLevel();
             if (l < getLevel()){
                 if (l < getLevel() - 1){
                     pPlayer.displayClientMessage(Component.translatable("item.caerula_witherstoria.badge_need_1"), true);
                     return super.interactLivingEntity(pStack, pPlayer, target, pUsedHand);
                 }
-                alphaInquisition.caerulaWitherstoria$setAlphaBadgeLevel(getLevel());
+                alphaInquisition.caWitherstoria$setAlphaBadgeLevel(getLevel());
                 stack.shrink(1);
                 Tools.playSound(pPlayer, SoundEvents.ARMOR_EQUIP_NETHERITE, SoundSource.PLAYERS, 1, 1, 0.1f);
                 return InteractionResult.sidedSuccess(pPlayer.level().isClientSide);
@@ -94,25 +94,24 @@ public abstract class AlphaBadgeItemBase extends Item {
     public abstract int shadowColor();
 
     public static final ResourceLocation loc = CaerulaWitherstoriaMod.modGuiTexture("alpha_badge_shadow");
-    public static final double r = 0.5;
+    public static final double r = 0.625;
 
     @OnlyIn(Dist.CLIENT)
     public static void renderShadow(PoseStack poseStack, MultiBufferSource bufferSource, int level, int color, float deg){
         int[] colors = CWRenderUtil.hexToRgb(color);
         float rad = deg * Mth.DEG_TO_RAD;
-        GlitchNoise.updateGlitchTexture(GlitchNoise.BADGE, 255, 255, 255, GlitchNoise.random.nextLong());
-        CWRenderUtil.renderForwardQuad(poseStack, bufferSource, loc, (float) r, (float) r,
+        CWRenderUtil.renderForwardQuad(poseStack, bufferSource, loc,1,1,
                 colors[0], colors[1], colors[2], 253,
-                r * Mth.sin(rad) - 0,r * Mth.cos(rad) - 0.5*r, -0.625 * Mth.sin(rad));
+                0,-0.5, -0.625,  level == 1? deg * 0.25f: deg * -0.5f);
         if (level > 1){
             rad -= 45 * Mth.DEG_TO_RAD;
             CWRenderUtil.renderForwardQuad(poseStack, bufferSource, loc, (float) r*0.8f, (float) r*0.8f,
                     colors[0], colors[1], colors[2], 192,
-                    r * Mth.sin(rad),r * Mth.cos(rad)- 0.5*r, -0.625 * Mth.sin(rad));
+                    r * Mth.sin(rad),r * Mth.cos(rad)- 0.5*r, -0.625 * Mth.sin(rad), 0);
             rad -= 45 * Mth.DEG_TO_RAD;
             CWRenderUtil.renderForwardQuad(poseStack, bufferSource, loc, (float) r*0.5f, (float) r*0.5f,
                     colors[0], colors[1], colors[2], 127,
-                    r * Mth.sin(rad),r * Mth.cos(rad)- 0.5*r, -0.625 * Mth.sin(rad));
+                    r * Mth.sin(rad),r * Mth.cos(rad)- 0.5*r, -0.625 * Mth.sin(rad), 0);
         }
     }
 }

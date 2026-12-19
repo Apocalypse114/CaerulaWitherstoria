@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "item": "caerula_witherstoria:ishmael_alpha_badge",
+    "count": 1
+  },
+  "pattern": [
+    "rsr",
+    "aba",
+    "rtr"
+  ],
+  "key": {
+    "r": {
+      "item": "caerula_arbor:redstone_ingot"
+    },
+    "b": {
+      "type": "forge:partial_nbt",
+      "item": "caerula_witherstoria:alpha_badge_blank",
+      "nbt": {
+        "glow": true
+      }
+    },
+    "a": {
+      "item": "caerula_arbor:heteropic_piece"
+    },
+    "t": {
+      "item": "caerula_arbor:treaty_netherite"
+    },
+    "s": {
+      "item": "minecraft:diamond_block"
+    }
+  }
+}

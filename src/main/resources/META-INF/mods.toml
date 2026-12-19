@@ -4,12 +4,12 @@ license="GNU Lesser General Public License version 3 (LGPLv3)"
 
 [[mods]]
 modId="caerula_witherstoria"
-version="0.0.4"
+version="0.1.0"
 displayName="Caerula Witherstoria"
-displayURL="https://mcreator.net"
-credits="Created using mod maker MCreator - https://mcreator.net/about"
-authors="Apocalypse114, MCreator"
-description="Boss expansion for Caerula Arbor"
+displayURL=""
+credits=""
+authors="Apocalypse114"
+description="Expansion for Caerula Arbor"
 
 
 [[dependencies.caerula_witherstoria]]
@@ -30,7 +30,7 @@ description="Boss expansion for Caerula Arbor"
 [[dependencies.caerula_witherstoria]]
     modId="caerula_arbor"
     mandatory=false
-    versionRange="[0,)"
+    versionRange="[0.13.5.5,)"
     ordering="NONE"
     side="BOTH"
 

@@ -22,9 +22,11 @@ dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
+    implementation fg.deobf("curse.maven:jade-324717:4681833")
+
     // 使用 fg.deobf 处理需要反混淆的模组依赖
     implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9')
-    implementation fg.deobf("curse.maven:caerula-arbor-1264722:10163598")
+    implementation fg.deobf("curse.maven:caerula-arbor-1264722:10373433")
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.4.2+1.20.1")
     compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.4.2+1.20.1:api")
 

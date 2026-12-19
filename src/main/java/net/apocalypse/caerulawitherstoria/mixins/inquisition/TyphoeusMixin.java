@@ -3,7 +3,6 @@ package net.apocalypse.caerulawitherstoria.mixins.inquisition;
 import net.apocalypse.caerulawitherstoria.entity.base.IAlphaInquisition;
 import net.apocalypse.caerulawitherstoria.entity.non_living.TyphoeusAlphaSignEntity;
 import net.apocalypse.caerulawitherstoria.util.InquisitionAlphaBadgeUtil;
-import net.mcreator.caerulaarbor.entity.IreneEntity;
 import net.mcreator.caerulaarbor.entity.LargeArrowEntity;
 import net.mcreator.caerulaarbor.entity.TyphoeusEntity;
 import net.minecraft.nbt.CompoundTag;
@@ -31,23 +30,23 @@ public class TyphoeusMixin implements IAlphaInquisition {
     private UUID caerulaWitherstoria$lockedEntityUUID = null;
 
     @Override
-    public int caerulaWitherstoria$getAlphaBadgeLevel() {
+    public int caWitherstoria$getAlphaBadgeLevel() {
         return ((TyphoeusEntity)(Object)this).getEntityData().get(caerulaWitherstoria$BADGE);
     }
     @Override
-    public void caerulaWitherstoria$setAlphaBadgeLevel(int l) {
+    public void caWitherstoria$setAlphaBadgeLevel(int l) {
         ((TyphoeusEntity)(Object)this).getEntityData().set(caerulaWitherstoria$BADGE, l);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void saveBadge(CompoundTag compound, CallbackInfo ci){
-        compound.putInt("AlphaBadge",caerulaWitherstoria$getAlphaBadgeLevel());
-
+        compound.putInt("AlphaBadge", caWitherstoria$getAlphaBadgeLevel());
+        compound.putUUID("lockedEntity", caerulaWitherstoria$lockedEntityUUID);
     }
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void readBadge(CompoundTag compound, CallbackInfo ci){
-        caerulaWitherstoria$setAlphaBadgeLevel(compound.getInt("AlphaBadge"));
-
+        caWitherstoria$setAlphaBadgeLevel(compound.getInt("AlphaBadge"));
+        if (compound.contains("lockedEntity")) caerulaWitherstoria$lockedEntityUUID = compound.getUUID("lockedEntity");
     }
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void defineBadge(CallbackInfo ci){
@@ -66,7 +65,7 @@ public class TyphoeusMixin implements IAlphaInquisition {
                 if (arrow.getOwner() != null && arrow.getOwner().is(typhoeus)) arrow.discard();
             });
             if (target != null && target.isAlive()
-                    && typhoeus.tickCount % 5 == 0 && caerulaWitherstoria$getAlphaBadgeLevel() > 1) {
+                    && typhoeus.tickCount % 5 == 0 && caWitherstoria$getAlphaBadgeLevel() > 1) {
                 if (caerulaWitherstoria$lockedEntityUUID == null) {
                     LivingEntity locked = InquisitionAlphaBadgeUtil.getTyphoeusLockTarget(typhoeus);
                     if (locked != null) {

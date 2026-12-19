@@ -22,22 +22,22 @@ public class IreneMixin implements IAlphaInquisition {
     private int caerulaWitherstoria$jumpLock = 0;
 
     @Override
-    public int caerulaWitherstoria$getAlphaBadgeLevel() {
+    public int caWitherstoria$getAlphaBadgeLevel() {
         return ((IreneEntity)(Object)this).getEntityData().get(caerulaWitherstoria$BADGE);
     }
     @Override
-    public void caerulaWitherstoria$setAlphaBadgeLevel(int l) {
+    public void caWitherstoria$setAlphaBadgeLevel(int l) {
         ((IreneEntity)(Object)this).getEntityData().set(caerulaWitherstoria$BADGE, l);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void saveBadge(CompoundTag compound, CallbackInfo ci){
-        compound.putInt("AlphaBadge",caerulaWitherstoria$getAlphaBadgeLevel());
+        compound.putInt("AlphaBadge", caWitherstoria$getAlphaBadgeLevel());
         compound.putInt("JumpLock", caerulaWitherstoria$jumpLock);
     }
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void readBadge(CompoundTag compound, CallbackInfo ci){
-        caerulaWitherstoria$setAlphaBadgeLevel(compound.getInt("AlphaBadge"));
+        caWitherstoria$setAlphaBadgeLevel(compound.getInt("AlphaBadge"));
         caerulaWitherstoria$jumpLock = compound.getInt("JumpLock");
     }
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
@@ -48,7 +48,7 @@ public class IreneMixin implements IAlphaInquisition {
     private void badgeTick(CallbackInfo ci){
         IreneEntity irene = ((IreneEntity)(Object)this);
         InquisitionAlphaBadgeUtil.badgeTick(irene, this);
-        if (caerulaWitherstoria$getAlphaBadgeLevel() > 1) {
+        if (caWitherstoria$getAlphaBadgeLevel() > 1) {
             int skillP2 = irene.getEntityData().get(IreneEntity.DATA_skillp2);
             if (skillP2 <= 1 && caerulaWitherstoria$jumpLock == 2) caerulaWitherstoria$jumpLock = 1;
             if (skillP2 >= 16 && caerulaWitherstoria$jumpLock == 1) caerulaWitherstoria$jumpLock = 0;

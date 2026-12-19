@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "caerula_witherstoria:block/duplicated_redstonium_block",
+    "particle": "caerula_witherstoria:block/duplicated_redstonium_block"
+  },
+  "render_type": "solid"
+}
